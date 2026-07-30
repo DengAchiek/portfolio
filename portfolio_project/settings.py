@@ -13,11 +13,14 @@ SECRET_KEY = os.environ.get(
   "achiek-portfolio-local-dev-key-change-me-2026-strong-default",
 )
 
-DEBUG = os.environ.get("DJANGO_DEBUG", "True").lower() == "true"
+DEBUG = os.environ.get("DJANGO_DEBUG", "False" if os.environ.get("VERCEL") else "True").lower() == "true"
 
 ALLOWED_HOSTS = [
   host.strip()
-  for host in os.environ.get("ALLOWED_HOSTS", "127.0.0.1,localhost,testserver").split(",")
+  for host in os.environ.get(
+    "ALLOWED_HOSTS",
+    "127.0.0.1,localhost,testserver,.vercel.app",
+  ).split(",")
   if host.strip()
 ]
 
@@ -38,6 +41,14 @@ vercel_url = os.environ.get("VERCEL_URL")
 if vercel_url and vercel_url not in ALLOWED_HOSTS:
   ALLOWED_HOSTS.append(vercel_url)
 
+vercel_branch_url = os.environ.get("VERCEL_BRANCH_URL")
+if vercel_branch_url and vercel_branch_url not in ALLOWED_HOSTS:
+  ALLOWED_HOSTS.append(vercel_branch_url)
+
+vercel_project_production_url = os.environ.get("VERCEL_PROJECT_PRODUCTION_URL")
+if vercel_project_production_url and vercel_project_production_url not in ALLOWED_HOSTS:
+  ALLOWED_HOSTS.append(vercel_project_production_url)
+
 # Wildcard covers preview and production *.vercel.app deployments.
 if ".vercel.app" not in ALLOWED_HOSTS:
   ALLOWED_HOSTS.append(".vercel.app")
@@ -56,6 +67,12 @@ if vercel_url:
   vercel_origin = f"https://{vercel_url}"
   if vercel_origin not in CSRF_TRUSTED_ORIGINS:
     CSRF_TRUSTED_ORIGINS.append(vercel_origin)
+
+for vercel_host in (vercel_branch_url, vercel_project_production_url):
+  if vercel_host:
+    vercel_host_origin = f"https://{vercel_host}"
+    if vercel_host_origin not in CSRF_TRUSTED_ORIGINS:
+      CSRF_TRUSTED_ORIGINS.append(vercel_host_origin)
 
 for domain in custom_domains:
   custom_origin = f"https://{domain}"
