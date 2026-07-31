@@ -5,6 +5,10 @@ from pathlib import Path
 
 import dj_database_url
 
+from portfolio_project.vercel_env import prepare_vercel_environment
+
+prepare_vercel_environment()
+
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -154,3 +158,6 @@ if not DEBUG:
   CSRF_COOKIE_SECURE = True
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+if os.environ.get("VERCEL") and ".vercel.app" not in ALLOWED_HOSTS:
+  ALLOWED_HOSTS.append(".vercel.app")
