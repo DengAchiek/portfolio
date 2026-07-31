@@ -127,6 +127,10 @@ DATABASES = {
   }
 }
 
+if os.environ.get("VERCEL") and not os.environ.get("DATABASE_URL"):
+  # Vercel's function filesystem is read-only except /tmp.
+  DATABASES["default"]["NAME"] = "/tmp/db.sqlite3"
+
 database_url = os.environ.get("DATABASE_URL")
 if database_url:
   DATABASES["default"] = dj_database_url.parse(database_url, conn_max_age=600, ssl_require=True)
