@@ -3,7 +3,7 @@
   "name": "achiek-portfolio",
   "main": "cloudflare/worker.py",
   "compatibility_date": "2026-12-29",
-  "compatibility_flags": ["python_workers"],
+  "compatibility_flags": ["python_workers", "nodejs_compat"],
   "workers_dev": true,
   "observability": {
     "enabled": true

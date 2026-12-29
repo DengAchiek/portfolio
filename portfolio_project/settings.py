@@ -86,6 +86,14 @@ TEMPLATES = [
 WSGI_APPLICATION = "portfolio_project.wsgi.application"
 ASGI_APPLICATION = "portfolio_project.asgi.application"
 
+PASSWORD_HASHERS = [
+  "siteapp.hashers.WorkerPBKDF2PasswordHasher",
+  "django.contrib.auth.hashers.PBKDF2SHA1PasswordHasher",
+  "django.contrib.auth.hashers.Argon2PasswordHasher",
+  "django.contrib.auth.hashers.BCryptSHA256PasswordHasher",
+  "django.contrib.auth.hashers.ScryptPasswordHasher",
+]
+
 if ON_CLOUDFLARE_WORKER:
   DATABASES = {
     "default": {
