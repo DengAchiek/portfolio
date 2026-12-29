@@ -1,9 +1,13 @@
 .DS_Store
 .env
 .env.*
+.dev.vars
+.dev.vars.*
 .vscode/
 env/
 node_modules
+.wrangler/
+.cloudflare/
 dist
 db.sqlite3
 staticfiles

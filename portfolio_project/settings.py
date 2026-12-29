@@ -37,10 +37,6 @@ for domain in custom_domains:
   if domain not in ALLOWED_HOSTS:
     ALLOWED_HOSTS.append(domain)
 
-render_hostname = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
-if render_hostname and render_hostname not in ALLOWED_HOSTS:
-  ALLOWED_HOSTS.append(render_hostname)
-
 vercel_url = os.environ.get("VERCEL_URL")
 if vercel_url and vercel_url not in ALLOWED_HOSTS:
   ALLOWED_HOSTS.append(vercel_url)
@@ -62,11 +58,6 @@ CSRF_TRUSTED_ORIGINS = [
   for origin in os.environ.get("CSRF_TRUSTED_ORIGINS", "").split(",")
   if origin.strip()
 ]
-if render_hostname:
-  render_origin = f"https://{render_hostname}"
-  if render_origin not in CSRF_TRUSTED_ORIGINS:
-    CSRF_TRUSTED_ORIGINS.append(render_origin)
-
 if vercel_url:
   vercel_origin = f"https://{vercel_url}"
   if vercel_origin not in CSRF_TRUSTED_ORIGINS:
@@ -151,6 +142,8 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+if os.environ.get("CLOUDFLARE_CONTAINER"):
+  USE_X_FORWARDED_HOST = True
 if not DEBUG:
   SECURE_SSL_REDIRECT = True
   SECURE_HSTS_SECONDS = 3600

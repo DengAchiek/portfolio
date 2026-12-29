@@ -10,6 +10,10 @@ def home(request):
   return render(request, "siteapp/home.html", context)
 
 
+def health(request):
+  return HttpResponse("ok", content_type="text/plain")
+
+
 def download_cv(request):
   context = build_portfolio_context(get_portfolio_page())
   pdf_bytes = build_cv_pdf(

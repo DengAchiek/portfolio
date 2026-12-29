@@ -1,0 +1,51 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "achiek-portfolio",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-11-07",
+  "workers_dev": true,
+  "observability": {
+    "enabled": true
+  },
+  "containers": [
+    {
+      "class_name": "PortfolioContainer",
+      "scheduling_policy": "durable_object",
+      "images": {
+        "base": {
+          "dockerfile": "./Dockerfile"
+        }
+      }
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "PORTFOLIO_CONTAINER",
+        "class_name": "PortfolioContainer"
+      }
+    ]
+  },
+  "exports": {
+    "PortfolioContainer": {
+      "type": "durable-object",
+      "storage": "sqlite"
+    }
+  },
+  "routes": [
+    {
+      "pattern": "achiek.info",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.achiek.info",
+      "custom_domain": true
+    }
+  ],
+  "vars": {
+    "DJANGO_DEBUG": "False",
+    "ALLOWED_HOSTS": "container,achiek.info,www.achiek.info",
+    "CUSTOM_DOMAINS": "achiek.info,www.achiek.info",
+    "CSRF_TRUSTED_ORIGINS": "https://achiek.info,https://www.achiek.info"
+  }
+}
