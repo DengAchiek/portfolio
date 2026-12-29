@@ -1,0 +1,33 @@
+lock-version = "1.0"
+created-by = "uv"
+requires-python = ">=3.14.2"
+
+[[packages]]
+name = "asgiref"
+version = "3.14.0"
+wheels = [{ url = "https://files.pythonhosted.org/packages/22/62/76b8e809b368d014dc5bca2da3ff766ffeb23b583eab3de8a34f40fcedb1/asgiref-3.14.0-py3-none-any.whl", upload-time = 2026-12-15T08:16:13Z, size = 28769, hashes = { sha256 = "45b323f140cf35211151344b25541a7221a54ac103353dff0eb9ef3a70817bf9" } }]
+
+[[packages]]
+name = "django"
+version = "6.0.11"
+wheels = [{ url = "https://files.pythonhosted.org/packages/1b/dc/2ab1a854fe68dc801e932416b4187e6b1a83243b7329ec1307124ebab8c4/django-6.0.11-py3-none-any.whl", upload-time = 2026-12-02T12:54:43Z, size = 8381331, hashes = { sha256 = "409d1ecf060c390f3538f782bfdd89c459152f477b530eb0285d1e73d17561ed" } }]
+
+[[packages]]
+name = "django-cf"
+version = "0.2.18"
+wheels = [{ url = "https://files.pythonhosted.org/packages/e2/79/e39f23482fd631c2f912d7c87dcced4297476e1cf964db40871c330bfb11/django_cf-0.2.18-py3-none-any.whl", upload-time = 2026-12-23T03:55:03Z, size = 25795, hashes = { sha256 = "2363b215db9c89c9b26190f82c70a87743859406bb5c116466c2e7b91e5ad044" } }]
+
+[[packages]]
+name = "sqlparse"
+version = "0.6.1"
+wheels = [{ url = "https://files.pythonhosted.org/packages/df/ff/2fee788e82e75be8f210c65c5d103bf44c880e3769c884652a4cd911b8ba/sqlparse-0.6.1-py3-none-any.whl", upload-time = 2026-11-01T18:06:47Z, size = 51200, hashes = { sha256 = "3be5a72d04c873d690d7c6dedd33d6fae2ef82759881ceec02fc2efd0cba564f" } }]
+
+[[packages]]
+name = "tzdata"
+version = "2026.6"
+wheels = [{ url = "https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl", upload-time = 2026-10-28T09:57:07Z, size = 348210, hashes = { sha256 = "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec" } }]
+
+[[packages]]
+name = "workers-runtime-sdk"
+version = "1.9.7"
+wheels = [{ url = "https://files.pythonhosted.org/packages/67/1e/cdef3dc0bb249e9e7dee433f6ca8796241328f5134c8d0a97056f064590c/workers_runtime_sdk-1.9.7-py3-none-any.whl", upload-time = 2026-11-23T03:46:17Z, size = 41487, hashes = { sha256 = "2bda7f2d640aef09cb7c3d2f3c07ad87e649340b313b80b08a06a85b2202bd1e" } }]

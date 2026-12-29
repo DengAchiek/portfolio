@@ -5,8 +5,10 @@
   "scripts": {
     "build:css": "tailwindcss -i ./siteapp/static_src/input.css -o ./siteapp/static/siteapp/site.css --minify",
     "watch:css": "tailwindcss -i ./siteapp/static_src/input.css -o ./siteapp/static/siteapp/site.css --watch",
-    "cloudflare:dev": "wrangler dev",
-    "cloudflare:deploy": "wrangler deploy"
+    "cloudflare:build": "uv run python manage.py collectstatic --noinput",
+    "cloudflare:dev": "uv run python cloudflare/prepare.py dev --port 8787 --var DJANGO_DEBUG:true",
+    "cloudflare:deploy": "uv run python cloudflare/prepare.py deploy",
+    "cloudflare:deploy:local": "uv run python cloudflare/prepare.py deploy --secrets-file .dev.vars"
   },
   "devDependencies": {
     "tailwindcss": "^3.4.19",

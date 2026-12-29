@@ -1,37 +1,24 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "achiek-portfolio",
-  "main": "cloudflare/worker.js",
-  "compatibility_date": "2026-11-07",
+  "main": "cloudflare/worker.py",
+  "compatibility_date": "2026-12-29",
+  "compatibility_flags": ["python_workers"],
   "workers_dev": true,
   "observability": {
     "enabled": true
   },
-  "containers": [
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
     {
-      "class_name": "PortfolioContainer",
-      "scheduling_policy": "durable_object",
-      "images": {
-        "base": {
-          "dockerfile": "./Dockerfile"
-        }
-      }
+      "binding": "DB",
+      "database_name": "achiek-portfolio-db",
+      "database_id": "494eaf9f-0e6b-4694-9095-5ff9289fa5e2"
     }
   ],
-  "durable_objects": {
-    "bindings": [
-      {
-        "name": "PORTFOLIO_CONTAINER",
-        "class_name": "PortfolioContainer"
-      }
-    ]
-  },
-  "exports": {
-    "PortfolioContainer": {
-      "type": "durable-object",
-      "storage": "sqlite"
-    }
-  },
   "routes": [
     {
       "pattern": "achiek.info",
@@ -44,8 +31,7 @@
   ],
   "vars": {
     "DJANGO_DEBUG": "False",
-    "ALLOWED_HOSTS": "container,achiek.info,www.achiek.info",
-    "CUSTOM_DOMAINS": "achiek.info,www.achiek.info",
-    "CSRF_TRUSTED_ORIGINS": "https://achiek.info,https://www.achiek.info"
+    "ALLOWED_HOSTS": "127.0.0.1,localhost,.workers.dev,achiek.info,www.achiek.info",
+    "CSRF_TRUSTED_ORIGINS": "https://achiek.info,https://www.achiek.info,https://*.workers.dev"
   }
 }

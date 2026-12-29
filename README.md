@@ -1,19 +1,17 @@
-# My Personal Portfolio
+# Achiek Portfolio
 
-Welcome to my personal portfolio repository! This project showcases my skills, projects, background, and ways to get in touch with me.
+A responsive portfolio built with Django templates, Tailwind CSS, and Cloudflare Workers. Portfolio content is editable through Django Admin and stored in Cloudflare D1.
 
-## Tech Stack
+## Run locally
 
-- **Frontend:** HTML5, CSS3, JavaScript *(or React, Next.js, etc.)*
-- **Styling:** Tailwind CSS / Bootstrap *(or custom CSS)*
-- **Deployment:** GitHub Pages / Vercel / Netlify
+Install Node.js and `uv`, then run:
 
-## Project Structure
+```sh
+npm install
+uv sync
+npm run cloudflare:dev
+```
 
-portfolio/
-├── index.html          # Main HTML entry point
-├── css/                # Stylesheets
-│   └── style.css
-├── js/                 # JavaScript files
-│   └── main.js
-└── assets/             # Images, icons, and resume files
+## Deploy
+
+See [CLOUDFLARE.md](CLOUDFLARE.md) for D1 setup, transferring the existing SQLite data, secrets, and deployment steps.

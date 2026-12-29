@@ -1,41 +1,59 @@
-# Cloudflare deployment
+# Cloudflare Workers and D1
 
-This project runs Django in a Cloudflare Container and routes requests through a Worker. Cloudflare Containers require a Workers Paid plan. The Django app also requires a persistent PostgreSQL database; the container filesystem is not a database. Use the current PostgreSQL URL if it is reachable from Cloudflare, or move the data to another PostgreSQL provider before retiring the current database.
+The portfolio runs as a Python Worker using Django's WSGI adapter. D1 is bound as `DB`; Django uses SQLite locally and the `django-cf` D1 backend on Workers. Static assets are collected into `public/static` and served through Workers Assets.
 
-## Deploy
+## Initial setup
 
-1. Use an account with a Workers Paid plan; Cloudflare Containers are not available on the free plan.
-2. Install dependencies and refresh Wrangler authorization if it reports missing Container or route scopes:
+1. Install Node.js, `uv`, and the project dependencies:
 
    ```sh
    npm install
-   npx wrangler login
+   uv sync
    ```
 
-3. Create an untracked `.dev.vars` file in the project root with the production secrets:
+2. Authorize Wrangler for Workers, routes, and D1:
 
    ```sh
-   DJANGO_SECRET_KEY=replace-with-a-long-random-secret
-   DATABASE_URL=postgresql://user:password@host:5432/database
+   npx wrangler login --scopes workers:write workers_scripts:write workers_routes:write d1:write account:read zone:read
    ```
 
-   `DATABASE_URL` must point to persistent PostgreSQL reachable from Cloudflare. Keep `.dev.vars` out of Git.
-4. Deploy the Worker and Container, uploading those secrets directly to Cloudflare:
+3. Create the D1 database and copy its returned ID into `wrangler.jsonc` at `d1_databases[0].database_id`:
 
    ```sh
-   npm run cloudflare:deploy -- --secrets-file .dev.vars
+   npx wrangler d1 create achiek-portfolio-db
    ```
 
-5. The custom domains `achiek.info` and `www.achiek.info` are declared in `wrangler.jsonc`. Make sure the domain is active in this Cloudflare account. The first container start applies Django migrations before starting Gunicorn.
+4. Export the current local Django schema and portfolio/admin data, then import it into the new D1 database:
 
-If the current PostgreSQL database is on Render, its external connection URL can be used while the database remains there. To stop using Render completely, first migrate the data to a PostgreSQL provider reachable from Cloudflare, then update `DATABASE_URL`.
+   ```sh
+   python scripts/export_sqlite_for_d1.py db.sqlite3 /private/tmp/portfolio-d1.sql
+   npx wrangler d1 execute achiek-portfolio-db --remote --file=/private/tmp/portfolio-d1.sql
+   ```
+
+   The export omits Django sessions, but preserves the admin user and portfolio records. It contains private database data and password hashes; keep it outside Git and delete it after import.
+
+5. `.dev.vars` should contain a long random `DJANGO_SECRET_KEY`. Deploy from the local checkout so Wrangler uploads that secret:
+
+   ```sh
+   npm run cloudflare:deploy:local
+   ```
+
+The custom domains `achiek.info` and `www.achiek.info` are configured in `wrangler.jsonc`; they must be active in the Cloudflare account.
 
 ## Local development
 
-Create an untracked `.dev.vars` file with `DJANGO_SECRET_KEY` and `DATABASE_URL`, then run:
-
 ```sh
+uv sync
+npm install
 npm run cloudflare:dev
 ```
 
-The Worker proxies requests to the Django container on port 8000. Static files are collected while building the image and served by WhiteNoise.
+Wrangler uses a local D1 database under `.wrangler/`. To test with the existing content, import the same private SQL export with `--local` instead of `--remote`.
+
+## Git-connected builds
+
+For Cloudflare Workers Builds, use a blank root directory, `npm run cloudflare:build` as the build command, and `npm run cloudflare:deploy` as the deploy command. Configure `DJANGO_SECRET_KEY` as a Worker runtime secret in Cloudflare; build variables are not runtime secrets. The local deploy script is intentionally separate because `.dev.vars` is not committed.
+
+## D1 notes
+
+D1 does not provide transaction rollback, and some Django ORM/admin features are limited. This admin currently uses basic filters rather than date hierarchy or advanced SQL expressions. Model changes need an explicit D1 SQL migration; running `manage.py migrate` locally only updates the local SQLite database.
